@@ -1,8 +1,8 @@
 {
-    "name": "anujjain/eloquent-agent",
+    "name": "aj2210/eloquent-agent",
     "description": "Ask your Laravel application questions in plain English. A read-only, allowlisted Claude agent over your Eloquent models.",
     "keywords": ["laravel", "eloquent", "ai", "claude", "anthropic", "agent", "tool-use", "llm"],
-    "homepage": "https://github.com/anujjain/eloquent-agent",
+    "homepage": "https://github.com/aj2210/eloquent-agent",
     "license": "MIT",
     "authors": [
         {
