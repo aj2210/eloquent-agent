@@ -46,7 +46,12 @@ Set your key:
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-Requires PHP 8.2+ and Laravel 10, 11 or 12.
+Requires PHP 8.2+ and Laravel 12.
+
+Laravel 10 and 11 are deliberately unsupported. Both are past their security-fix windows, and
+Composer's audit now blocks every remaining release of them. Widening the constraint would mean
+asking you to install a framework with open advisories in order to run an agent that reads your
+production data — which rather defeats the point.
 
 ---
 

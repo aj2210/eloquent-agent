@@ -14,12 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         php: ['8.2', '8.3', '8.4']
-        laravel: ['10.*', '11.*', '12.*']
-        exclude:
-          - php: '8.2'
-            laravel: '12.*'
 
-    name: PHP ${{ matrix.php }} · Laravel ${{ matrix.laravel }}
+    name: PHP ${{ matrix.php }}
 
     steps:
       - uses: actions/checkout@v4
@@ -31,10 +27,12 @@ jobs:
           extensions: pdo, sqlite3, pdo_sqlite, mbstring
           coverage: none
 
+      # The Laravel version is pinned in composer.json (^12.0) rather than
+      # swept here. Laravel 10 and 11 are past their security-fix windows and
+      # Composer's audit blocks every remaining release, so there is nothing
+      # safe left to test against.
       - name: Install dependencies
-        run: |
-          composer require "illuminate/support:${{ matrix.laravel }}" --no-interaction --no-update
-          composer update --prefer-dist --no-interaction --no-progress
+        run: composer update --prefer-dist --no-interaction --no-progress
 
       - name: Run tests
         run: vendor/bin/phpunit
